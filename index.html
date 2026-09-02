@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Torneo Entre Amigos — Clausura 2026</title>
+<title>Torneo Entre Amigos — Tercera Edición</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -58,6 +58,22 @@
   table.standings tbody td.pos{font-family:'Bebas Neue',sans-serif;color:var(--gold);font-size:18px;width:40px}
   table.standings tr.classifies{background:rgba(212,175,55,0.04)}
   table.standings tr.classifies-plata{background:rgba(194,200,210,0.05)}
+  .champ-card{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+  .champ-edition{font-family:'Bebas Neue',sans-serif;letter-spacing:2px;font-size:22px;color:var(--text);margin-bottom:12px}
+  .champ-edition span{color:var(--muted);font-size:16px}
+  .champ-lines{display:flex;flex-direction:column;gap:8px}
+  .champ-line{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0d0f12;border:1px solid var(--border);border-radius:8px;padding:10px 14px}
+  .champ-line.oro{border-color:rgba(212,175,55,0.35)}
+  .champ-line.plata{border-color:rgba(194,200,210,0.30)}
+  .champ-line.sub{opacity:.85}
+  .champ-tag{font-weight:600;font-size:13px;color:var(--muted)}
+  .champ-line.oro .champ-tag{color:var(--gold)}
+  .champ-line.plata .champ-tag{color:var(--silver)}
+  .champ-team{font-weight:700;font-size:16px;text-align:right}
+  .champ-line.oro .champ-team{color:var(--gold)}
+  .champ-line.plata .champ-team{color:var(--silver)}
+  .champ-line.sub .champ-team{font-size:14px}
+  .champ-team.pend{color:var(--muted);font-weight:600;font-style:italic}
   table.standings td.pts{font-weight:700;color:var(--gold)}
   .legend{margin-top:10px;color:var(--muted);font-size:12px;text-align:center}
 
@@ -129,7 +145,7 @@
 </head>
 <body>
 <header class="hero">
-  <div class="hero-tag">— SEGUNDA EDICIÓN —</div>
+  <div class="hero-tag">— TERCERA EDICIÓN —</div>
   <h1>TORNEO ENTRE <span class="accent">AMIGOS</span></h1>
   <h2>CLAUSURA 2026</h2>
   <p class="sub">Monday Night Fut8 · Lunes · Cancha Emiliano Zapata Norte</p>
@@ -141,6 +157,7 @@
   <button data-tab="tabla">Tabla General</button>
   <button data-tab="goleo">Campeón de goleo</button>
   <button data-tab="liguilla">Liguilla</button>
+  <button data-tab="campeones">🏆 Campeones</button>
 </nav>
 
 <main>
@@ -148,15 +165,21 @@
     <div class="flyer-wrap"><img src="flyer.jpg" alt="Flyer del torneo" onerror="this.style.display='none'"></div>
     <h3 class="section-title">Información del torneo</h3>
     <div class="info-grid">
-      <div class="info-card"><div class="label">📅 Día</div><div class="value">Lunes</div><div class="sub">5 jornadas + Liguilla</div></div>
+      <div class="info-card"><div class="label">📅 Inicio del torneo</div><div class="value">Lunes 7 de septiembre</div><div class="sub">Lunes · Fase regular + Liguilla</div></div>
       <div class="info-card"><div class="label">🕗 Horarios</div><div class="value">8:00 PM · 9:00 PM</div><div class="sub">1 hora por partido</div></div>
       <div class="info-card"><div class="label">📍 Sede</div><div class="value">Cancha Emiliano Zapata Norte</div><div class="sub">Cancha de pasto · Fut 8</div></div>
       <div class="info-card"><div class="label">🥇 1er Lugar ORO</div><div class="value">$3,000</div><div class="sub">Solo liguilla ORO</div></div>
       <div class="info-card"><div class="label">🥈 2do Lugar ORO</div><div class="value">$2,000</div><div class="sub">Solo liguilla ORO</div></div>
       <div class="info-card"><div class="label">🥈 Liguilla PLATA</div><div class="value">Sin premio</div><div class="sub">Solo por jugar (5° a 8°)</div></div>
-      <div class="info-card"><div class="label">💰 Inscripción</div><div class="value">$1,000 MXN</div><div class="sub">por equipo</div></div>
+      <div class="info-card"><div class="label">💰 Inscripción</div><div class="value">$2,500 MXN</div><div class="sub">por equipo</div></div>
       <div class="info-card"><div class="label">🏁 Arbitraje</div><div class="value">$250 MXN</div><div class="sub">por partido</div></div>
-      <div class="info-card"><div class="label">👥 Cupo</div><div class="value">Limitado a 8 equipos</div></div>
+      <div class="info-card"><div class="label">👥 Cupo</div><div class="value">Limitado a 9 equipos</div></div>
+      <div class="info-card"><div class="label">💛 Buena causa</div><div class="value" style="font-size:15px">El incremento en el costo será para apoyar una buena causa</div></div>
+      <div class="info-card" style="grid-column:1/-1;border-color:rgba(212,175,55,0.4)">
+        <div class="label">⏰ Fecha límite de pago</div>
+        <div class="value">Antes de la Jornada 5</div>
+        <div class="sub">Realiza el pago de tu inscripción antes de la Jornada 5 y envía tu comprobante para confirmar tu lugar.</div>
+      </div>
       <div class="info-card" style="grid-column:1/-1">
         <div class="label">🏆 Formato de Liguilla</div>
         <div class="value" style="font-size:15px;font-weight:600;line-height:1.7">
@@ -223,7 +246,7 @@
 
   <section id="liguilla" class="tab-panel">
     <div class="alert info" style="margin-top:0">
-      🏆 El torneo pasa directo a la <strong>Liguilla</strong>. Se juegan <strong>dos liguillas</strong>:
+      🏆 Al terminar la fase regular se juega la <strong>Liguilla</strong>, en <strong>dos cuadros</strong>:
       la <strong style="color:var(--gold)">ORO</strong> (1° a 4° de la tabla, con premio económico) y la
       <strong style="color:var(--silver)">PLATA</strong> (5° a 8°, solo por jugar, sin premio).
     </div>
@@ -246,6 +269,12 @@
       <div id="finalPlata"></div>
     </div>
   </section>
+
+  <section id="campeones" class="tab-panel">
+    <h3 class="section-title">🏆 Campeones Históricos</h3>
+    <p class="legend" style="text-align:left;margin-bottom:16px">Palmarés del torneo por edición: campeón de la Liguilla ORO (con premio) y de la Liguilla PLATA.</p>
+    <div id="campeonesContainer"></div>
+  </section>
 </main>
 
 <footer>
@@ -254,26 +283,32 @@
 </footer>
 
 <script>
-// CONFIGURACIÓN MÍNIMA
-const SHEET_ID = "1EBiMSjrKrqI0zCrbc3XDc901jVCcSO8EO9jfjk4bTiU";
-const PARTIDOS_GID = "402566664"; // pestaña Partidos
-const LIGUILLA_GID = "837279737"; // pestaña Liguilla ORO (la que ya tenías)
+// ============================================================
+//  CONFIGURACIÓN — NUEVO GOOGLE SHEET (Tercera Edición)
+//  Reemplaza cada "PEGA_AQUI_..." por el valor real:
+//   • SHEET_ID: la parte larga de la URL entre /d/ y /edit
+//   • Cada _GID: el número al final de la URL cuando estás parado en esa pestaña (#gid=XXXX)
+// ============================================================
+const SHEET_ID = "1mbZnsOidv74h6_wnGTOZhtuiHtBxNKGXiTdtad3r6ls";
+const PARTIDOS_GID = "2106714768"; // pestaña Partidos
+const LIGUILLA_GID = "1318614083"; // pestaña Liguilla (ORO)
 const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${PARTIDOS_GID}`;
 const LIGUILLA_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${LIGUILLA_GID}`;
-const GOLEO_GID = "1263143535"; // pestaña Goleo
+const GOLEO_GID = "2023966246"; // pestaña Goleo
 const GOLEO_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${GOLEO_GID}`;
 
-// ▼▼▼ PEGA AQUÍ EL GID DE LA NUEVA PESTAÑA "Liguilla Plata" ▼▼▼
-// (sustituye PEGA_AQUI_GID_PLATA por el número del gid que verás en la URL de la pestaña nueva)
-const LIGUILLA_PLATA_GID = "1072725470"; // pestaña Liguilla PLATA
+const LIGUILLA_PLATA_GID = "1393916550"; // pestaña Liguilla PLATA
 const LIGUILLA_PLATA_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${LIGUILLA_PLATA_GID}`;
 
-// Jornadas que NO se jugarán (se pasa directo a liguilla). Se ocultan del calendario.
-// Si en el futuro quieres mostrarlas otra vez, deja la lista vacía:  const JORNADAS_OCULTAS = [];
-const JORNADAS_OCULTAS = [6, 7];
+const CAMPEONES_GID = "956561520"; // pestaña Campeones (palmarés histórico) — opcional
+const CAMPEONES_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${CAMPEONES_GID}`;
+
+// Jornadas que NO se jugarán (se ocultan del calendario). Para una temporada
+// normal déjalo vacío. Ejemplo si se cancelan la 6 y 7:  const JORNADAS_OCULTAS = [6, 7];
+const JORNADAS_OCULTAS = [];
 
 let DATA = {
-  partidos: [], equipos: [], goleo: [],
+  partidos: [], equipos: [], goleo: [], campeones: [],
   liguilla:      { sf1:{gl:null,gv:null,ganador:null}, sf2:{gl:null,gv:null,ganador:null}, final:{gl:null,gv:null,ganador:null} },
   liguillaPlata: { sf1:{gl:null,gv:null,ganador:null}, sf2:{gl:null,gv:null,ganador:null}, final:{gl:null,gv:null,ganador:null} }
 };
@@ -345,6 +380,13 @@ async function fetchGoleo(){
     throw new Error('Falta configurar el GID de la pestaña Goleo en el archivo index.html');
   }
   return fetchCSV(GOLEO_URL, 'la pestaña Goleo');
+}
+
+async function fetchCampeones(){
+  if(!CAMPEONES_GID || CAMPEONES_GID.includes('PEGA_AQUI')){
+    throw new Error('Falta pegar el GID de la pestaña Campeones en el archivo index.html');
+  }
+  return fetchCSV(CAMPEONES_URL, 'la pestaña Campeones');
 }
 
 function parseGoles(v){
@@ -1049,6 +1091,77 @@ function mostrarError(msg){
   const gl = document.getElementById('goleoLeader'); if(gl) gl.innerHTML = '';
 }
 
+function parseCampeones(rows){
+  const out = [];
+  if(!rows || !rows.length) return out;
+
+  let H = null, hIdx = -1;
+  for(let i = 0; i < rows.length; i++){
+    const cells = (rows[i] || []).map(c => normalizarTexto(c));
+    const tieneEdicion = cells.some(c => c.includes('edicion') || c.includes('torneo'));
+    const tieneCampeon = cells.some(c => c.includes('campeon') || c.includes('oro') || c.includes('plata'));
+    if(tieneEdicion && tieneCampeon){ H = cells; hIdx = i; break; }
+  }
+  if(!H) return out;
+
+  const find = pred => H.findIndex(pred);
+  const cEd      = find(h => h.includes('edicion') || h.includes('torneo'));
+  const cAno     = find(h => h === 'ano' || h === 'anio' || h.includes('year') || h.includes('temporada'));
+  const cOro     = find(h => h.includes('oro')   && !h.includes('sub'));
+  const cSubOro  = find(h => h.includes('oro')   &&  h.includes('sub'));
+  const cPlata   = find(h => h.includes('plata') && !h.includes('sub'));
+  const cSubPlata= find(h => h.includes('plata') &&  h.includes('sub'));
+  const val = (r, c) => c >= 0 ? String(r[c] || '').trim() : '';
+
+  for(let i = hIdx + 1; i < rows.length; i++){
+    const r = rows[i] || [];
+    const ed = val(r, cEd), oro = val(r, cOro), plata = val(r, cPlata);
+    if(ed === '' && oro === '' && plata === ''){ if(out.length) break; else continue; }
+    out.push({
+      edicion: ed, anio: val(r, cAno),
+      oro, subOro: val(r, cSubOro),
+      plata, subPlata: val(r, cSubPlata)
+    });
+  }
+  return out;
+}
+
+function champLine(icon, tag, team, cls){
+  const tieneEquipo = team && team.trim() !== '';
+  const t = tieneEquipo ? escapeHtml(team) : 'Por definir';
+  return `<div class="champ-line ${cls}"><span class="champ-tag">${icon} ${tag}</span>` +
+         `<span class="champ-team${tieneEquipo ? '' : ' pend'}">${t}</span></div>`;
+}
+
+function renderCampeones(){
+  const cont = document.getElementById('campeonesContainer');
+  if(!cont) return;
+
+  if(!CAMPEONES_GID || CAMPEONES_GID.includes('PEGA_AQUI')){
+    cont.innerHTML = '<div class="alert info">Para mostrar el palmarés, crea la pestaña <strong>Campeones</strong> en tu Google Sheets y pega su GID en el archivo index.html.</div>';
+    return;
+  }
+  if(!DATA.campeones || !DATA.campeones.length){
+    cont.innerHTML = '<div class="alert info">La pestaña Campeones está conectada, pero aún no hay ediciones capturadas.</div>';
+    return;
+  }
+
+  cont.innerHTML = '';
+  DATA.campeones.forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'champ-card';
+    const anio = c.anio ? ` · ${escapeHtml(c.anio)}` : '';
+    let lines = '';
+    lines += champLine('🥇', 'Campeón ORO', c.oro, 'oro');
+    if(c.subOro)   lines += champLine('🥈', 'Subcampeón ORO', c.subOro, 'oro sub');
+    lines += champLine('🥈', 'Campeón PLATA', c.plata, 'plata');
+    if(c.subPlata) lines += champLine('🥉', 'Subcampeón PLATA', c.subPlata, 'plata sub');
+    card.innerHTML = `<div class="champ-edition">${escapeHtml(c.edicion || 'Edición')}<span>${anio}</span></div>` +
+                     `<div class="champ-lines">${lines}</div>`;
+    cont.appendChild(card);
+  });
+}
+
 async function cargarDatos(){
   try{
     const [rowsPartidos, rowsGoleo] = await Promise.all([
@@ -1097,11 +1210,23 @@ async function cargarDatos(){
       console.warn(errPlata);
     }
 
+    let campeonesStatus = 'Campeones cargados';
+    try{
+      const rowsCampeones = await fetchCampeones();
+      DATA.campeones = parseCampeones(rowsCampeones);
+      if(!DATA.campeones.length) campeonesStatus = 'Campeones conectado, aún sin ediciones';
+    }catch(errCampeones){
+      DATA.campeones = [];
+      campeonesStatus = 'Campeones no leído: ' + (errCampeones.message || 'error');
+      console.warn(errCampeones);
+    }
+
     renderCalendario();
     renderTabla();
     renderGoleo();
     renderLiguilla();
-    document.getElementById('updateInfo').textContent = `Datos actualizados: ${new Date().toLocaleString('es-MX')} · Partidos cargados: ${DATA.partidos.length} · ${goleoStatus} · ${liguillaStatus} · ${plataStatus}`;
+    renderCampeones();
+    document.getElementById('updateInfo').textContent = `Datos actualizados: ${new Date().toLocaleString('es-MX')} · Partidos cargados: ${DATA.partidos.length} · ${goleoStatus} · ${liguillaStatus} · ${plataStatus} · ${campeonesStatus}`;
   }catch(err){
     console.error(err);
     mostrarError(err.message || 'Error desconocido');
